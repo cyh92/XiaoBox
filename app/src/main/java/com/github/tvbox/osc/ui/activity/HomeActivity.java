@@ -702,15 +702,26 @@ public class HomeActivity extends BaseActivity {
     public boolean dispatchKeyEvent(KeyEvent event) {
         if (topHide < 0)
             return false;
+        int keyCode = event.getKeyCode();
         if (event.getAction() == KeyEvent.ACTION_DOWN) {
-            if (event.getKeyCode() == KeyEvent.KEYCODE_MENU) {
-                showSiteSwitch();
+            switch (keyCode){
+                case KeyEvent.KEYCODE_MENU:
+                    showSiteSwitch();
+                    break;
+                case KeyEvent.KEYCODE_TV:
+                case KeyEvent.KEYCODE_UNKNOWN:
+                    jumpActivity(LivePlayActivity.class);
+                    break;
+                default:
+//                    tvName.setText(Integer.toString(keyCode));
+                    if (keyCode >= KeyEvent.KEYCODE_0 && keyCode <= KeyEvent.KEYCODE_9) {
+                        jumpActivity(LivePlayActivity.class);
+                    } else if (keyCode >= KeyEvent.KEYCODE_NUMPAD_0 && keyCode <= KeyEvent.KEYCODE_NUMPAD_9) {
+                        jumpActivity(LivePlayActivity.class);
+                    } else {
+                        break;
+                    }
             }
-//            if (event.getKeyCode() == KeyEvent.KEYCODE_DPAD_DOWN) {
-//                if () {
-//
-//                }
-//            }
         } else if (event.getAction() == KeyEvent.ACTION_UP) {
 
         }
