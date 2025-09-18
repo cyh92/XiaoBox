@@ -5,10 +5,10 @@ plugins {
 
 android {
     compileSdk 34
-
+    namespace 'com.undcover.freedom.pyramid'
     defaultConfig {
-        minSdkVersion 21
-        targetSdkVersion 28
+        minSdk 21
+        targetSdk 28
 
         python {
             buildPython("D:/Programs/Python/Python38/python.exe")
@@ -63,7 +63,6 @@ android {
         }
     }
 
-    buildToolsVersion '30.0.3'
 }
 
 dependencies {
