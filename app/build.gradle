@@ -9,7 +9,6 @@ def static buildTime() {
 
 android {
     compileSdk 34
-    compileSdk 34
 
     defaultConfig {
         applicationId 'com.github.tvbox.osc.tk'
