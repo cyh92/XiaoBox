@@ -11,8 +11,9 @@ android {
     compileSdk 34
 
     defaultConfig {
-        applicationId 'com.github.tvbox.osc.tk.frank'
-        targetSdkVersion 28
+        applicationId 'com.github.tvbox.osc.tk.cyh'
+        minSdk 21
+        targetSdk 28
         versionCode 1
         versionName "3.".concat(buildTime())
         multiDexEnabled true
@@ -57,7 +58,7 @@ android {
 
         hisense {
             //海信的
-            applicationId 'com.github.hisense.osc.tk.frank'
+            applicationId 'com.github.hisense.osc.tk.cyh'
             dimension = "brand"
         }
         normal {
@@ -76,14 +77,14 @@ android {
         variant.outputs.configureEach { output ->
             def flavorNames = variant.productFlavors.collect { it.name == "normal" ? "java" : it.name }.join('-')
             // 构建自定义文件名
-            def fileName = "TVBox_${variant.buildType.name}-${flavorNames}.apk"
+            def fileName = "XiaoBox_${variant.buildType.name}-${flavorNames}-${buildTime()}.apk"
             outputFileName = fileName
         }
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 
     lintOptions {
