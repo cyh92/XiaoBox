@@ -68,7 +68,7 @@ public class ApiDialog extends BaseDialog {
         ivQRCode = findViewById(R.id.ivQRCode);
         tvAddress = findViewById(R.id.tvAddress);
         inputApi = findViewById(R.id.input);
-        inputApi.setText(Hawk.get(HawkConfig.API_URL, ""));
+        inputApi.setText(Hawk.get(HawkConfig.API_URL, this.getContext().getResources().getString(R.string.app_source)));
 
         // takagen99: Add Live & EPG Address
         inputLive = findViewById(R.id.input_live);
