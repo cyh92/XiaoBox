@@ -254,7 +254,8 @@ public class DnsOverHttps implements Dns {
 
     private List<InetAddress> readResponse(String hostname, Response response) throws Exception {
         if (response.cacheResponse() == null && response.protocol() != Protocol.HTTP_2) {
-            Platform.get().log(Platform.WARN, "Incorrect protocol: " + response.protocol(), null);
+//            Platform.get().log("Incorrect protocol: " + String.valueOf(response.protocol()));
+
         }
 
         try {
@@ -298,7 +299,17 @@ public class DnsOverHttps implements Dns {
     }
 
     static boolean isPrivateHost(String host) {
-        return PublicSuffixDatabase.get().getEffectiveTldPlusOne(host) == null;
+        // 简化实现：检查是否是本地地址或特殊域名
+        if (host == null || host.isEmpty()) {
+            return true;
+        }
+        String lowerHost = host.toLowerCase();
+        return lowerHost.equals("localhost") || 
+               lowerHost.endsWith(".local") ||
+               lowerHost.endsWith(".localhost") ||
+               lowerHost.startsWith("192.168.") ||
+               lowerHost.startsWith("10.") ||
+               lowerHost.startsWith("127.");
     }
 
     public static final class Builder {
